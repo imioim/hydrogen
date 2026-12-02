@@ -4,7 +4,7 @@
 Paper: Gaps and redesign of Korea's green hydrogen policy under the 'production-site-centred hydrogen economy' proposition — site conditions of European offshore-wind-linked electrolysis cases, applied to the Ulsan and Donghae–Samcheok clusters.
 
 저자 / Author: 임정혁 (Im Jeong-hyuk), Ajou University.  
-기준일 / As of: 2026-11-29. 분석 기준일 / Analysis date: 2026-11-22 (fsQCA v5), 2026-11-29 (LCOH v5·v6, 한국 현황·클러스터 밖 해역).
+기준일 / As of: 2026-12-02. 분석 기준일 / Analysis date: 2026-11-22 (fsQCA v5), 2026-11-29 (한국 현황·클러스터 밖 해역), 2026-12-02 (LCOH v5·v6 재계산).
 
 학술 논문 PDF는 저작권에 따라 포함하지 않았다. IEA 데이터베이스 원본은 CC BY 4.0으로 공개되어 있어 포함했다.  
 Journal article PDFs are not included (copyright). The IEA database files are included under their CC BY 4.0 licence.
@@ -58,7 +58,7 @@ Journal article PDFs are not included (copyright). The IEA database files are in
 | lcoh_results_v5.csv, lcoh_solar_only_v5.csv, lcoh_run_v5.txt | v5 결과(울산·삼척, 경로 A·B, 설비비 4안, 방식·용량비·저장별), 태양광 단독, 실행 출력 | 저자 |
 | lcoh_sites_v6.py, lcoh_sites_v6_two_tier.csv, lcoh_sites_v6_run.txt | 입지별 비교 v6: 울산·삼척(부유식) + 추자·진도해남·신안 외해·완도고흥·영광 외해·영광 연안(고정식). 순수 생산비용 기준(경로 B, 고정식 비율 0.736 = NREL 2024 설비비 5,411/7,349)과 정책 가격 기준(경로 A, 고정식 비율 0.971 = 2026 하반기 입찰 상한가 168.937/174.003)을 분리. 서남해·추자 시계열은 울산 2019년 시계열을 목표 순이용률에 맞춰 보정. 논문 5.3·5.4절 | 저자 |
 | lcoh_model_v3.py, lcoh_model_v4.py, lcoh_results_v3.csv, lcoh_results_v4.csv, lcoh_solar_only_v4.csv, lcoh_run_v4.txt | v3·v4(환율 1,470원) | 이력 |
-| wind_ulsan_2019.csv (35.45N 129.75E), wind_samcheok_2019.csv (37.31N 129.55E), solar_ulsan_2019.csv (35.5N 129.3E), solar_samcheok_2019.csv (37.4N 129.15E) | 2019년 시간별 이용률, MERRA-2, 풍력 V164 8MW 80m, 태양광 35° 손실 10% | Renewables.ninja (Staffell & Pfenninger 2016; Pfenninger & Staffell 2016). **CC BY-NC 4.0** — 비상업 이용·출처 표기 조건 |
+| wind_ulsan_2019.csv (35.45N 130.1E, 발전사업허가 해역 안), wind_samcheok_2019.csv (37.31N 129.55E), solar_ulsan_2019.csv (35.5N 129.3E), solar_samcheok_2019.csv (37.4N 129.15E) | 2019년 시간별 이용률, MERRA-2, 풍력 V164 8MW 80m, 태양광 35° 손실 10% | Renewables.ninja (Staffell & Pfenninger 2016; Pfenninger & Staffell 2016). **CC BY-NC 4.0** — 비상업 이용·출처 표기 조건 |
 | lcoh_measured_series_v3.xlsx | 입력값·월별 시계열·운전방식·제약전력·하이브리드·벤치마크 | 저자 |
 | imported_hydrogen_delivered_cost_v2.xlsx | v2(2026-11-29): 환율 1,350원, 2035년 넷제로(800 USD/kW, 전력 25 USD/MWh)·중앙(1,000 USD/kW, 30 USD/MWh) 열과 2026년 H2Global 1차 경매 기준 열(Fertiglobe €1,000/t NH₃ → 수소 환산 6.12 + 터미널 0.10 → 분해 후 9.00 USD/kg) 추가. 분해 후 단가 2026 9.00 / 2030 5.69·7.23 / 2035 5.05·5.79 USD/kg. 논문 부록 E | 저자 |
 | imported_hydrogen_delivered_cost_v1.xlsx | 수입 그린수소 도착 단가(호주 수전해→암모니아→해상 운송→울산 도착→분해). 분해 후 수소 5.69 / 7.23 / 8.92, 암모니아 3.79 / 4.92 / 6.17 USD/kg의 산출 시트(수식 포함). 환율 1,470원 | IEA Global Hydrogen Review 2024 Assumptions Annex의 비용 가정(전해조 2,160→960 USD/kW, 효율 66→69%, O&M 3%, 스택 50,000 h, Haber-Bosch 770 USD/(tNH3/y), 분해 3,050 USD/(tH2/y), 탱커 51,800 t) + 저자 가정(전력 30 USD/MWh, FLH 4,500 h, 터미널 0.10 USD/kg, 분해 전력 0.09 USD/kWh, WACC 7%, 20년). 2030년 두 열(5.69, 7.23)은 적힌 가정으로 재현됨. 2023년 열은 재현되지 않아(해외 생산 LCOH 5.27 대 4.97) 논문의 비교 기준에서 제외. 2030년 중앙 열의 전해조 1,700 USD/kW는 IEA Global Hydrogen Review 2026의 중국 외 2030년 범위(1,500~1,900)의 중간값 |
@@ -103,6 +103,7 @@ Journal article PDFs are not included (copyright). The IEA database files are in
 - KIGAM 화면 캡처: 참고용, 원자료는 지오빅데이터 오픈플랫폼(https://data.kigam.re.kr).
 
 ## 변경 기록 / Changelog
+- 2026-12-02: 울산 풍력 시계열 지점을 허가 사업 해역(35.45N 130.1E)으로 옮기고 LCOH v5·입지별 비교 v6 결과 재계산(울산 혼합 0.5 −0.06~−0.08, 직결 0.5·0.7 +0.01~+0.04 USD/kg; 용량비 1.0·PPA·삼척 변화 없음). 보정 지수 울산 a=0.603→0.635.
 - 2026-11-29: fsQCA v5(6개 조건, ONSHORE 제외) 입력·스크립트·결과 추가. LCOH v5(환율 1,350원)·입지별 비교 v6(서남해·추자 고정식, 순수 생산비용·정책 가격 두 기준) 추가. 수입 도착 단가 v2(2026·2035년 열). 05_korea(허가대장 106건 집계, 한국 수전해 19건 코딩표, 제주 풍력·출력제어 시계열), 06_other_seas(고정식 자원표·지도), 07_global(IEA DB 수전해 집계) 신설.
 - 2026-11-16: fsQCA v4. 해상풍력 연계가 아닌 4건(2, 3, 6, 7) 제외로 본 분석 40건. 재코딩 6건(9, 15, 18, 19, 24, 36)을 사업자·정부 원자료로 확인해 반영, 5·21은 확인 뒤 유지. 코딩표·입력·스크립트·결과·결과표 v4 추가, v3 파일은 이력으로 보존. IEA DB 원본 2종 추가(CC BY 4.0). 수입 수소 비교 기준에서 2023년 열 제외(가정으로 재현되지 않음). 법령 대조표의 11차 전력수급기본계획 행 확인 사항 기록.
 - 2026-11-09: 수입 수소 도착 단가 산출 시트 추가(imported_hydrogen_delivered_cost_v1.xlsx). 코딩표 DEMO 소속값 0.6으로 통일, 27(AquaSector)·35(Dogger Bank) 비고 보완. 입지 v2(BADA·용도구역 재계산, 삼척 남부 외측 수심 점수 0.9→0.7). 비교 기준을 수입 분해수소 하나로 통일.

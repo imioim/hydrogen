@@ -80,7 +80,23 @@ figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.5}
 table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--panel)}
 th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
 th{background:var(--soft);font-weight:500}
-.tbl{overflow-x:auto;border-radius:10px;border:1px solid var(--line)}
+.tbl{overflow-x:auto;border-radius:10px;border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.tbl table td,.tbl table th{word-break:keep-all}
+.scrollhint{display:none;font-size:12.5px;color:var(--muted);margin:4px 0 0}
+@media (max-width:720px){
+  .tbl table{min-width:640px}
+  #method .tbl table{min-width:760px}
+  #fsqca .tbl table{min-width:0;width:100%;font-size:13.5px}
+  #fsqca .tbl table.wide{min-width:620px}
+  #data .tbl table{min-width:760px}
+  .scrollhint{display:block}
+  #method .tbl table,#hypotheses .tbl table{min-width:0;width:100%}
+  #method .tbl thead,#hypotheses .tbl thead{display:none}
+  #method .tbl tr,#hypotheses .tbl tr{display:block;border-bottom:6px solid var(--bg)}
+  #method .tbl td,#hypotheses .tbl td{display:block;border:none;border-top:1px solid var(--line);padding:8px 12px;white-space:normal}
+  #method .tbl td::before,#hypotheses .tbl td::before{content:attr(data-label);display:block;font-size:12.5px;color:var(--muted);margin-bottom:2px}
+  #method .scrollhint,#hypotheses .scrollhint{display:none}
+}
 .tbl table{border:none}
 code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}
 pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;line-height:1.55;margin:8px 0 0}
@@ -139,12 +155,13 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
       <table>
         <thead><tr><th>단계</th><th>자료</th><th>방법</th></tr></thead>
         <tbody>
-          <tr><td>유럽 사례의 성립 조건</td><td>IEA 수소 프로젝트 데이터베이스(2026년 6월판)에서 추린 유럽 해상풍력 연계 수전해 사업 40건. 사업자·정부 공개 자료로 코딩</td><td>퍼지집합 질적비교분석(fsQCA). 조건은 항만 입지, 계통 접속, 수요처 확보, 현지 수요, 규모, 공적 지원의 여섯 가지. 일관성 0.75, PRI 0.5, 행당 사례 2건 이상. 복잡해·중간해·절약해와 강건성 검정</td></tr>
-          <tr><td>한국과 EU의 법제 대조</td><td>EU 재생에너지지침, 위임규정 2023/1184·1185; 한국 수소법·시행령, 청정수소 인증 고시, 해상풍력 특별법, 분산에너지법, 전기사업법</td><td>네 기준별 조문 대조. 각 조항을 '있음', '약함', '없음'으로 판정하고 두 법제의 공통 공백을 따로 확인</td></tr>
-          <tr><td>두 클러스터의 입지와 단가</td><td>수심(BADA2024), 해양용도구역(해양공간관리계획 고시), 풍황(Global Wind Atlas 3.0), 계통 접속점(한국전력), 발전사업허가대장, 2019년 기상 재분석 시계열(MERRA-2)</td><td>고정식 가능 해역을 먼저 보고 부유식 해역의 입지 조건을 7개 항목으로 평가. 운전 방식(직결·혼합·PPA)별 수소 균등화 단가(LCOH)를 계산해 수입 암모니아 분해수소 도착 단가와 비교. 같은 방법을 서남해·제주의 고정식 해역에도 적용</td></tr>
+          <tr><td data-label="단계">유럽 사례의 성립 조건</td><td data-label="자료">IEA 수소 프로젝트 데이터베이스(2026년 6월판)에서 추린 유럽 해상풍력 연계 수전해 사업 40건. 사업자·정부 공개 자료로 코딩</td><td data-label="방법">퍼지집합 질적비교분석(fsQCA). 조건은 항만 입지, 계통 접속, 수요처 확보, 현지 수요, 규모, 공적 지원의 여섯 가지. 일관성 0.75, PRI 0.5, 행당 사례 2건 이상. 복잡해·중간해·절약해와 강건성 검정</td></tr>
+          <tr><td data-label="단계">한국과 EU의 법제 대조</td><td data-label="자료">EU 재생에너지지침, 위임규정 2023/1184·1185; 한국 수소법·시행령, 청정수소 인증 고시, 해상풍력 특별법, 분산에너지법, 전기사업법</td><td data-label="방법">네 기준별 조문 대조. 각 조항을 '있음', '약함', '없음'으로 판정하고 두 법제의 공통 공백을 따로 확인</td></tr>
+          <tr><td data-label="단계">두 클러스터의 입지와 단가</td><td data-label="자료">수심(BADA2024), 해양용도구역(해양공간관리계획 고시), 풍황(Global Wind Atlas 3.0), 계통 접속점(한국전력), 발전사업허가대장, 2019년 기상 재분석 시계열(MERRA-2)</td><td data-label="방법">고정식 가능 해역을 먼저 보고 부유식 해역의 입지 조건을 7개 항목으로 평가. 운전 방식(직결·혼합·PPA)별 수소 균등화 단가(LCOH)를 계산해 수입 암모니아 분해수소 도착 단가와 비교. 같은 방법을 서남해·제주의 고정식 해역에도 적용</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="scrollhint">표가 화면보다 넓으면 좌우로 밀어 보십시오.</p>
   </section>
 
   <section id="highlights">
@@ -184,12 +201,13 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
         </tbody>
       </table>
     </div>
+    <p class="scrollhint">표가 화면보다 넓으면 좌우로 밀어 보십시오.</p>
     <p class="note" style="margin-top:8px">주: 결과는 사업의 성립(설비 건설 또는 투자 결정). 일관성은 성립 사업 가운데 그 조건을 갖춘 정도, 피복도는 그 조건을 갖춘 사업 가운데 성립한 정도. 자료: data/01_cases/result_v6.txt(논문 표 4-1).</p>
     <p class="ab" style="margin-top:10px">필요조건의 기준인 일관성 0.90을 넘는 조건은 없다. 어느 조건 하나만으로는 성립을 설명하지 못하며, 성립은 조건의 결합으로 설명된다. 조건을 갖춘 사업 가운데 성립한 비율(피복도)은 공적 지원 0.749, 수요처 확보 0.662가 가장 높고, 부정 조건의 일관성은 모두 0.44 이하여서 성립한 사업 가운데 공적 지원이나 수요처가 없는 사업은 적다.</p>
 
     <h3>표 2. 성립과 중단의 해(40건)</h3>
     <div class="tbl">
-      <table>
+      <table class="wide">
         <thead><tr><th>결과</th><th>해</th><th>경로</th><th>일관성</th><th>PRI</th><th>피복도</th><th>사례</th></tr></thead>
         <tbody>
           <tr><td rowspan="3">성립</td><td rowspan="3">중간해</td><td>항만 입지·수요처 확보·현지 수요·소규모·공적 지원(상업 경로)</td><td>0.812</td><td>0.772</td><td>0.420</td><td>10</td></tr>
@@ -202,6 +220,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
         </tbody>
       </table>
     </div>
+    <p class="scrollhint">표가 화면보다 넓으면 좌우로 밀어 보십시오.</p>
     <p class="note" style="margin-top:8px">주: 진리표 기준 일관성 0.75, PRI 0.5, 행당 사례 2건 이상. 사례 수는 경로 소속값이 0.5를 넘는 사업의 수. 자료: data/01_cases/result_v6.txt(논문 표 4-4).</p>
     <p class="ab" style="margin-top:10px">성립은 두 경로로 설명된다. 상업 경로는 산업단지·항만 안에서 전용 수요처를 확보하고 공적 지원을 받은 소규모 사업 10건이고, 실증 경로는 계통에 접속하지 않은 채 기술 검증을 목적으로 공적 지원을 받은 4건이다. 절약해의 핵심 조합은 수요처 확보, 소규모, 공적 지원 세 조건이며, 수요처를 확보하고도 공적 지원이 없는 5건이 중단됐으므로 수요처와 공적 지원은 함께 있어야 한다. 중단은 대규모이면서 공적 지원이 없는 15건과, 계통에 접속했으나 수요처가 없는 9건으로 설명된다. 전력의 판로가 먼저 생긴 사업은 수소 생산을 포기했다. 소규모가 핵심 조합에 든 것은 분석 시점까지 200MW를 넘는 상업 사업이 성립한 예가 없기 때문이며, 규모 경계를 1GW로 옮기거나 규모 조건을 빼면 핵심 조합은 수요처 확보와 공적 지원 둘로 줄어든다(일관성 0.783, 피복도 0.544).</p>
   </section>
@@ -312,12 +331,13 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
       <table class="verdict">
         <thead><tr><th>가설</th><th>내용</th><th>판정</th></tr></thead>
         <tbody>
-          <tr><td>H1</td><td>유럽에서 상업 규모로 성립한 사업은 전용 수요처를 확보했고, 중단된 사업은 수요처를 확보하지 못했으며, 단가가 낮은 배치를 택한 사업도 수요처가 없으면 중단됐다.</td><td>단서를 붙여 지지. 수요처를 확보하고도 공적 지원이 없는 5건은 중단됐고, '소규모'가 핵심 조합에 든 것은 200MW를 넘는 상업 사업이 아직 성립한 예가 없기 때문이며, 규모 조건을 빼면 핵심 조합은 수요처 확보와 공적 지원으로 줄어든다.</td></tr>
-          <tr><td>H2</td><td>한국 법제에는 전력 출처·지역 통합·수요·망 연동을 요건으로 두는 조항이 없다.</td><td>지지. 전력 출처 '약함', 지역 통합 '없음', 수요·망 연동 '약함'. 여섯 항목은 EU 법제에도 없는 공통 공백.</td></tr>
-          <tr><td>H3</td><td>울산은 전력 출처·지역 통합·수요의 조건을 갖추고 망 연동은 미확인이며, 동해·삼척은 어느 기준도 충족할 조건이 확인되지 않는다. 울산의 단가는 2035년에 수입 단가 범위에 들고 동해·삼척은 들지 못한다.</td><td>울산의 망 연동 기준을 제외하고 지지. 망 연동은 물리적 조건(접속 여유, 접속 계약)은 충족하고 제도 조건은 충족하지 못했다.</td></tr>
+          <tr><td data-label="가설">H1</td><td data-label="내용">유럽에서 상업 규모로 성립한 사업은 전용 수요처를 확보했고, 중단된 사업은 수요처를 확보하지 못했으며, 단가가 낮은 배치를 택한 사업도 수요처가 없으면 중단됐다.</td><td data-label="판정">단서를 붙여 지지. 수요처를 확보하고도 공적 지원이 없는 5건은 중단됐고, '소규모'가 핵심 조합에 든 것은 200MW를 넘는 상업 사업이 아직 성립한 예가 없기 때문이며, 규모 조건을 빼면 핵심 조합은 수요처 확보와 공적 지원으로 줄어든다.</td></tr>
+          <tr><td data-label="가설">H2</td><td data-label="내용">한국 법제에는 전력 출처·지역 통합·수요·망 연동을 요건으로 두는 조항이 없다.</td><td data-label="판정">지지. 전력 출처 '약함', 지역 통합 '없음', 수요·망 연동 '약함'. 여섯 항목은 EU 법제에도 없는 공통 공백.</td></tr>
+          <tr><td data-label="가설">H3</td><td data-label="내용">울산은 전력 출처·지역 통합·수요의 조건을 갖추고 망 연동은 미확인이며, 동해·삼척은 어느 기준도 충족할 조건이 확인되지 않는다. 울산의 단가는 2035년에 수입 단가 범위에 들고 동해·삼척은 들지 못한다.</td><td data-label="판정">울산의 망 연동 기준을 제외하고 지지. 망 연동은 물리적 조건(접속 여유, 접속 계약)은 충족하고 제도 조건은 충족하지 못했다.</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="scrollhint">표가 화면보다 넓으면 좌우로 밀어 보십시오.</p>
   </section>
 
   <section id="data">
@@ -342,6 +362,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
         </tbody>
       </table>
     </div>
+    <p class="scrollhint">표가 화면보다 넓으면 좌우로 밀어 보십시오.</p>
 
     <h3>재현</h3>
     <pre>Rscript data/01_cases/fsqca_run_v6.R          # fsQCA (R, QCA 패키지; UTF-8 로캘, 입력 CSV와 같은 폴더에서)

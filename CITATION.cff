@@ -6,7 +6,7 @@ authors:
   - family-names: "Im"
     given-names: "Junghyuk"
     affiliation: "Department of Science and Technology Policy, Graduate School, Ajou University"
-version: "6.1"
+version: "6.2"
 date-released: "2026-12-07"
 url: "https://github.com/imioim/hydrogen"
 repository-code: "https://github.com/imioim/hydrogen"
@@ -41,5 +41,5 @@ preferred-citation:
       affiliation: "Department of Science and Technology Policy, Graduate School, Ajou University"
   year: 2026
   month: 12
-  notes: "Preprint, v6.1. Korean title: '생산지 중심 수소 경제' 명제로 본 한국 그린수소 정책의 공백과 재설계 — 유럽 해상풍력 연계 수전해 사례의 입지 조건 분석"
+  notes: "Preprint, v6.2. Korean title: '생산지 중심 수소 경제' 명제로 본 한국 그린수소 정책의 공백과 재설계 — 유럽 해상풍력 연계 수전해 사례의 입지 조건 분석"
   url: "https://github.com/imioim/hydrogen"

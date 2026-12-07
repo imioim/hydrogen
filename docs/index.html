@@ -85,6 +85,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
       <a href="#problem">문제 제기</a>
       <a href="#method">데이터와 방법</a>
       <a href="#highlights">핵심 결과</a>
+      <a href="#fsqca">fsQCA 결과</a>
       <a href="#abstract">초록</a>
       <a href="#figures">그림</a>
       <a href="#data">자료와 코드</a>
@@ -145,6 +146,50 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
       <p class="ab" style="margin:16px 0 0;font-weight:500">해상풍력 연계 청정수소 사업이 성립하려면 재생 발전 설비, 수전해 설비, 수요처가 한 지역 안에 있어야 한다는 '생산지 중심 수소 경제'는 저자의 가설 명제로, 이번 분석으로 그 타당성이 검증됐다.</p>
       <p class="ab" style="margin:12px 0 0">2019년에 시행한 수소 클러스터 지정과, 이후 진행되고 있는 수소 특화단지 지정이 지속 가능한 정책이 되려면 생산지 중심 명제를 충족하는 방향으로 전환하거나 그 여건을 조성해야 한다. 울산은 정유·석유화학 수요처와 수전해 수소의 구매 계약, 잉여 전력을 팔 수 있는 접속, 직결형 사업의 지위를 정하는 제도가 갖춰지면 재생 발전 설비·수전해·수요처가 한 지역에 있는 생산·활용 통합 클러스터가 된다. 동해·삼척은 액화 플랜트를 먼저 짓고 수소를 찾는 순서를 바꿔 삼척 남부의 해상풍력 단지, 그 전력을 받을 수전해, 그 수소를 쓸 수요처를 먼저 정해야 하며, 2027년 계통관리변전소 해제 이후의 접속 여유가 그 출발 조건이다. 두 지역 모두에서 가장 먼저 클러스터로서의 타당성과 지속성을 결정할 변수는 2027년 5월 시행 예정인 수소법 제25조의5 시행령이 국산 수전해 수소의 비율과 생산지·수요처의 지역 연계를 규정하는지다.</p>
     </div>
+  </section>
+
+  <section id="fsqca">
+    <h2>fsQCA 결과</h2>
+    <h3>표 1. 성립의 필요조건 검정(40건)</h3>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>조건</th><th>일관성</th><th>피복도</th></tr></thead>
+        <tbody>
+          <tr><td>현지 수요(LOCAL)</td><td>0.847</td><td>0.521</td></tr>
+          <tr><td>소규모(SMALL)</td><td>0.808</td><td>0.605</td></tr>
+          <tr><td>항만 입지(PORT)</td><td>0.791</td><td>0.519</td></tr>
+          <tr><td>수요처 확보(OFFTAKE)</td><td>0.759</td><td>0.662</td></tr>
+          <tr><td>계통 접속(GRID)</td><td>0.723</td><td>0.512</td></tr>
+          <tr><td>공적 지원(SUPPORT)</td><td>0.675</td><td>0.749</td></tr>
+          <tr><td>공적 지원 없음(~SUPPORT)</td><td>0.438</td><td>0.322</td></tr>
+          <tr><td>수요처 없음(~OFFTAKE)</td><td>0.328</td><td>0.294</td></tr>
+          <tr><td>대규모(~SMALL)</td><td>0.324</td><td>0.350</td></tr>
+          <tr><td>현지 수요 없음(~LOCAL)</td><td>0.311</td><td>0.491</td></tr>
+          <tr><td>계통 미접속(~GRID)</td><td>0.277</td><td>0.327</td></tr>
+          <tr><td>항만 밖(~PORT)</td><td>0.209</td><td>0.285</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:8px">주: 결과는 사업의 성립(설비 건설 또는 투자 결정). 일관성은 성립 사업 가운데 그 조건을 갖춘 정도, 피복도는 그 조건을 갖춘 사업 가운데 성립한 정도. 자료: data/01_cases/result_v6.txt(논문 표 4-1).</p>
+    <p class="ab" style="margin-top:10px">필요조건의 기준인 일관성 0.90을 넘는 조건은 없다. 어느 조건 하나만으로는 성립을 설명하지 못하며, 성립은 조건의 결합으로 설명된다. 조건을 갖춘 사업 가운데 성립한 비율(피복도)은 공적 지원 0.749, 수요처 확보 0.662가 가장 높고, 부정 조건의 일관성은 모두 0.44 이하여서 성립한 사업 가운데 공적 지원이나 수요처가 없는 사업은 적다.</p>
+
+    <h3>표 2. 성립과 중단의 해(40건)</h3>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>결과</th><th>해</th><th>경로</th><th>일관성</th><th>PRI</th><th>피복도</th><th>사례</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="3">성립</td><td rowspan="3">중간해</td><td>항만 입지·수요처 확보·현지 수요·소규모·공적 지원(상업 경로)</td><td>0.812</td><td>0.772</td><td>0.420</td><td>10</td></tr>
+          <tr><td>계통 미접속·현지 수요·소규모·공적 지원(실증 경로)</td><td>1.000</td><td>1.000</td><td>0.143</td><td>4</td></tr>
+          <tr><td>해 전체</td><td>0.849</td><td>0.796</td><td>0.545</td><td></td></tr>
+          <tr><td>성립</td><td>절약해</td><td>수요처 확보·소규모·공적 지원(핵심 조합)</td><td>0.792</td><td>0.751</td><td>0.441</td><td>10</td></tr>
+          <tr><td rowspan="3">중단</td><td rowspan="3">중간해=절약해</td><td>대규모·공적 지원 없음</td><td>0.889</td><td>0.852</td><td>0.541</td><td>15</td></tr>
+          <tr><td>계통 접속·수요처 없음</td><td>1.000</td><td>1.000</td><td>0.285</td><td>9</td></tr>
+          <tr><td>해 전체</td><td>0.907</td><td>0.879</td><td>0.656</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:8px">주: 진리표 기준 일관성 0.75, PRI 0.5, 행당 사례 2건 이상. 사례 수는 경로 소속값이 0.5를 넘는 사업의 수. 자료: data/01_cases/result_v6.txt(논문 표 4-4).</p>
+    <p class="ab" style="margin-top:10px">성립은 두 경로로 설명된다. 상업 경로는 산업단지·항만 안에서 전용 수요처를 확보하고 공적 지원을 받은 소규모 사업 10건이고, 실증 경로는 계통에 접속하지 않은 채 기술 검증을 목적으로 공적 지원을 받은 4건이다. 절약해의 핵심 조합은 수요처 확보, 소규모, 공적 지원 세 조건이며, 수요처를 확보하고도 공적 지원이 없는 5건이 중단됐으므로 수요처와 공적 지원은 함께 있어야 한다. 중단은 대규모이면서 공적 지원이 없는 15건과, 계통에 접속했으나 수요처가 없는 9건으로 설명된다. 전력의 판로가 먼저 생긴 사업은 수소 생산을 포기했다. 소규모가 핵심 조합에 든 것은 분석 시점까지 200MW를 넘는 상업 사업이 성립한 예가 없기 때문이며, 규모 경계를 1GW로 옮기거나 규모 조건을 빼면 핵심 조합은 수요처 확보와 공적 지원 둘로 줄어든다(일관성 0.783, 피복도 0.544).</p>
   </section>
 
   <section id="abstract">

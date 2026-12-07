@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this paper, its data or code, please cite it as below."
+type: dataset
+title: "Production-Site-Centered Hydrogen Economy: Policy Gaps and Redesign of Korea's Green Hydrogen Clusters — Evidence from Offshore-Wind-Coupled Electrolysis Projects in Europe (paper, data and code)"
+authors:
+  - family-names: "Im"
+    given-names: "Junghyuk"
+    affiliation: "Department of Science and Technology Policy, Graduate School, Ajou University"
+version: "6.1"
+date-released: "2026-12-07"
+url: "https://github.com/imioim/hydrogen"
+repository-code: "https://github.com/imioim/hydrogen"
+license: "CC-BY-4.0"
+keywords:
+  - production-site-centered hydrogen economy
+  - green hydrogen
+  - offshore-wind-coupled electrolysis
+  - fsQCA
+  - clean hydrogen certification
+  - hydrogen cluster
+  - Ulsan
+  - Donghae-Samcheok
+abstract: >-
+  Korea's 2019 hydrogen cluster selection and 2024 specialized-complex designation
+  followed the location of existing industries and did not ask where, and from which
+  electricity, hydrogen would be produced. This paper defines a configuration that
+  co-locates renewable generation, electrolysis and demand within one region as a
+  "production-site-centered hydrogen economy", decomposed into four criteria
+  (electricity source, regional integration, demand, grid coordination). Forty European
+  offshore-wind-coupled electrolysis projects are analysed by fsQCA, EU Delegated
+  Regulations 2023/1184 and 2023/1185 are compared clause by clause with Korean law,
+  and site conditions and the levelized cost of hydrogen are computed for the Ulsan and
+  Donghae-Samcheok clusters and compared with the delivered cost of hydrogen cracked
+  from imported ammonia.
+preferred-citation:
+  type: unpublished
+  title: "Production-Site-Centered Hydrogen Economy: Policy Gaps and Redesign of Korea's Green Hydrogen Clusters — Evidence from Offshore-Wind-Coupled Electrolysis Projects in Europe"
+  authors:
+    - family-names: "Im"
+      given-names: "Junghyuk"
+      affiliation: "Department of Science and Technology Policy, Graduate School, Ajou University"
+  year: 2026
+  month: 12
+  notes: "Preprint, v6.1. Korean title: '생산지 중심 수소 경제' 명제로 본 한국 그린수소 정책의 공백과 재설계 — 유럽 해상풍력 연계 수전해 사례의 입지 조건 분석"
+  url: "https://github.com/imioim/hydrogen"

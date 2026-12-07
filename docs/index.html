@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>생산지 중심 수소 경제 — 논문과 자료</title>
+<meta name="description" content="'생산지 중심 수소 경제' 명제로 본 한국 그린수소 정책의 공백과 재설계 — 논문 소개, 초록, 핵심 결과, 분석 자료와 코드 공개">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f6f2; --panel:#ffffff; --ink:#1d1f22; --muted:#5b6066; --line:#dcd9d1;
+  --accent:#0f5c6b; --accent-ink:#ffffff; --soft:#e7f0f1; --tag:#fff3d6; --tag-ink:#6a4a00;
+  --u:#0f5c6b; --s1:#c0722a; --s2:#d9a35b; --d:#8a8f95; --band:#0f5c6b;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1e2126; --ink:#ebeae6; --muted:#a3a8ae; --line:#33373d;
+    --accent:#6cc3d2; --accent-ink:#0e1b1e; --soft:#1f3337; --tag:#3a2f14; --tag-ink:#f0d79a;
+    --u:#6cc3d2; --s1:#e0945a; --s2:#e7bd82; --d:#8f959c; --band:#6cc3d2;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1e2126; --ink:#ebeae6; --muted:#a3a8ae; --line:#33373d;
+  --accent:#6cc3d2; --accent-ink:#0e1b1e; --soft:#1f3337; --tag:#3a2f14; --tag-ink:#f0d79a;
+  --u:#6cc3d2; --s1:#e0945a; --s2:#e7bd82; --d:#8f959c; --band:#6cc3d2;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--line);background:var(--panel)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.02em}
+nav.menu{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.badge{display:inline-block;background:var(--tag);color:var(--tag-ink);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:500}
+.hero{padding:40px 0 28px}
+h1{font-family:"Noto Serif KR","Noto Sans KR",serif;font-size:clamp(22px,3.4vw,32px);line-height:1.4;margin:14px 0 8px;font-weight:700}
+.sub{font-family:"Noto Serif KR","Noto Sans KR",serif;font-size:clamp(16px,2.2vw,20px);color:var(--muted);margin:0 0 14px;font-weight:500}
+.en-title{color:var(--muted);font-size:15px;line-height:1.5;margin:0 0 18px}
+.meta{color:var(--muted);font-size:15px;margin:0 0 20px}
+.meta b{color:var(--ink);font-weight:500}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;border:1px solid var(--accent);color:var(--accent);font-weight:500;font-size:15px}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn:hover{text-decoration:none;filter:brightness(1.05)}
+section{padding:28px 0;border-top:1px solid var(--line)}
+h2{font-size:20px;margin:0 0 16px;font-weight:700}
+h3{font-size:16px;margin:22px 0 8px;font-weight:700}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+ul.hl{margin:0;padding-left:20px}
+ul.hl li{margin:6px 0}
+p.ab{text-align:justify;margin:0 0 12px;word-break:keep-all}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--accent);font-weight:500}
+.kw{color:var(--muted);font-size:15px;margin-top:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}}
+figure{margin:0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--soft);font-weight:500}
+.tbl{overflow-x:auto;border-radius:10px;border:1px solid var(--line)}
+.tbl table{border:none}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;line-height:1.55;margin:8px 0 0}
+.note{font-size:14px;color:var(--muted)}
+footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.small{font-size:14px}
+.verdict td:first-child,.verdict th:first-child{white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">생산지 중심 수소 경제</div>
+    <nav class="menu">
+      <a href="#highlights">핵심 결과</a>
+      <a href="#abstract">초록</a>
+      <a href="#figures">그림</a>
+      <a href="#data">자료와 코드</a>
+      <a href="#cite">인용</a>
+      <a href="https://github.com/imioim/hydrogen">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="badge">게재 전 공개 원고 · v6.1 · 2026년 12월</span>
+    <h1>'생산지 중심 수소 경제' 명제로 본 한국 그린수소 정책의 공백과 재설계</h1>
+    <p class="sub">— 유럽 해상풍력 연계 수전해 사례의 입지 조건 분석 —</p>
+    <p class="en-title">Production-Site-Centered Hydrogen Economy: Policy Gaps and Redesign of Korea's Green Hydrogen Clusters — Evidence from Offshore-Wind-Coupled Electrolysis Projects in Europe</p>
+    <p class="meta"><b>임정혁 (Junghyuk Im)</b> · 아주대학교 대학원 과학기술정책학과 박사과정<br>
+    분석 기준일: 유럽 사례 2026년 6월(IEA 데이터베이스), 한국 허가 현황 2026년 10월, 단가 계산 2026년 12월</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/imioim/hydrogen/blob/main/paper/PSCHE_Korea_green_hydrogen_policy_v6.1_2026-12.pdf">논문 전문 PDF</a>
+      <a class="btn" href="#data">분석 자료·코드</a>
+      <a class="btn" href="https://github.com/imioim/hydrogen">저장소</a>
+    </div>
+  </div>
+
+  <section id="highlights">
+    <h2>핵심 결과</h2>
+    <div class="card">
+      <ul class="hl">
+        <li>유럽 해상풍력 연계 수전해 사업 40건의 fsQCA에서 성립의 핵심 조합은 <b>수요처 확보, 소규모, 공적 지원</b>이었다(일관성 0.792, 피복도 0.441). 1GW 이상 7건은 모두 중단됐고, 성립 사업에 200MW를 넘는 것은 없었다.</li>
+        <li>성립과 중단을 결정한 조건은 생산 단가가 아니라 수요처 확보와 공적 지원이었다. 수요처를 확보하고도 공적 지원이 없는 5건은 모두 중단됐다.</li>
+        <li>한국 법령은 전력 출처·지역 통합·수요·망 연동 네 기준 가운데 <b>어느 것도 요건으로 두지 않았다</b>. 수전해와 수요처의 거리, 수입 거점의 입지, 수요처 계약 등 여섯 항목은 EU 법제에도 없는 공통 공백이다.</li>
+        <li>울산은 전력 출처·지역 통합·수요의 조건을 갖추었고, 2035년 LCOH는 정책 가격 기준 <b>4.65</b>, 순수 생산비용 기준 <b>5.47 USD/kg</b>으로 수입 암모니아 분해수소 도착 단가(5.05~5.79)의 범위 안에 든다. 동해·삼척은 네 기준 어느 것도 충족할 조건이 확인되지 않았고, 단가는 울산의 1.24~1.37배다.</li>
+        <li>새 법률 없이 시행령·고시·특별법 개정과 계획 수립으로 가능한 <b>8가지 제도</b>를 제안했다. 생산지 판정은 고정식 가능 여부를 먼저 보고, 불가능하면 부유식 단가로 적합 여부를 정한다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="abstract">
+    <h2>초록</h2>
+    <p class="ab">한국의 수소 정책은 2005년 마스터플랜 이후 연료전지 보급을 중심으로 설계됐고, 수소 공급은 석유화학 단지에서 나오는 부생수소와 수요지 인근에 둔 천연가스 추출 생산기지에 의존했으며, 재생전력의 소재지는 공급 입지의 기준이 아니었다. 2019년 울산과 동해·삼척의 클러스터 선정과 2024년 수소특화단지 지정도 기존 산업의 소재지를 기준으로 했고, 두 차례 지정 모두 수소를 어느 전력으로 어디서 만들지를 요건에 두지 않았다. 수소를 석유·천연가스와 같은 에너지원으로 보고 세운 이 체계에는 그린수소의 기준, 곧 재생전력이 있는 곳에서 만들어야 한다는 기준이 없었다. 그 결과 재생전력이 없는 곳에 놓인 생산 기능은 사업이 성립하지 못한 채 멈춰 있고, 저장·운송 기능을 받은 동해·삼척에는 저장하고 운송할 수소의 공급원과 수요처가 정해지지 않았으며, 연료전지 기능을 받은 포항은 쓸 수소의 출처가 정해지지 않았고, 부유식 해상풍력 6개 사업 3,000MW가 발전사업허가를 받은 울산에서는 해상풍력 연계 수전해 사업 두 건이 휴면 상태에 있다. 한국 전체로도 해상풍력 발전사업허가는 2026년 10월 기준 106건 36,132MW에 이르렀으나 가동 중인 재생전력 수전해는 4건 13.4MW이고, 해상풍력과 연계한 사업은 없다. 본 논문은 재생 발전 설비, 수전해 설비, 수요처를 한 지역 안에 두는 배치를 '생산지 중심 수소 경제'로 정의하고, 이 명제를 전력 출처, 지역 통합, 수요, 망 연동이라는 4개 기준으로 나누어 '명제 성립 기준'으로 삼아, 한국 그린수소 정책의 공백을 분석했다. 분석의 목적은 클러스터 지정 당시 고려하지 않은 요소가 무엇이며, 그 요소가 사업의 성립에 어떤 조건으로 작용하는지를 확인하는 데 있다. 생산지의 범위는 수전해 수소의 생산 단가에 배관 운송비를 더한 값이 수입 암모니아를 국내에서 분해해 얻은 수소의 단가를 넘지 않는 거리까지로 정했고, 수입 암모니아의 인수 기지도 생산지의 한 형태로 보았다.</p>
+    <p class="ab">분석은 세 단계로 진행했다. 첫째, IEA 수소 프로젝트 데이터베이스(2026년 6월판)에서 유럽의 해상풍력 연계 수전해 사업 40건을 추려 항만 입지, 계통 접속, 수요처 확보, 현지 수요, 규모, 공적 지원의 6가지 조건으로 퍼지집합 질적비교분석(fsQCA)을 실시했다. 둘째, EU 재생에너지지침과 위임규정 2023/1184·1185를 한국의 수소법·시행령·청정수소 인증 고시·해상풍력법·분산에너지법·전기사업법과 4가지 기준별로 조문 대조했다. 셋째, 울산과 동해·삼척의 수심·풍황·해양용도구역·계통 접속점 자료로 고정식 해상풍력이 가능한 해역이 있는지를 먼저 보고, 부유식 해역의 입지 조건을 평가한 뒤 2019년 기상 재분석 시계열로 수소 균등화 단가(LCOH)를 계산해 수입 암모니아 분해수소의 도착 단가와 비교했다. 또 동일한 계산법을 발전사업허가가 집중된 서남해의 고정식 해역에도 적용해 두 클러스터의 입지 조건을 국내의 다른 해역과도 비교했다.</p>
+    <p class="ab">fsQCA 결과에서 성립 사업을 설명하는 '중간해'는 항만 입지·수요처 확보·현지 수요·소규모·공적 지원의 결합과 계통에 접속하지 않은 소규모 지원 사업의 두 경로였고(일관성 0.849, PRI 0.796, 피복도 0.545), '절약해'의 핵심 조합은 수요처 확보, 소규모, 공적 지원이었다. 중단 사업은 대규모이면서 공적 지원이 없는 경우와 계통에 접속했으나 수요처가 없는 경우로 설명됐다(일관성 0.907, 피복도 0.656). 1GW 이상으로 분류된 7건은 모두 중단됐고 성립 사업에 200MW를 넘는 것은 없었다. 법제 대조에서 한국 법령은 4가지 명제 성립 기준 가운데 어느 것도 요건으로 삼은 조항이 없었다. 전력 출처는 인증 고시의 월 단위 일치 요건으로 '약함', 지역 통합은 '없음', 수요와 망 연동은 관련 조항이 있으나 요건이 아니거나 시행 전이어서 '약함'이었다. 수전해와 수요처의 거리, 수입 거점의 입지, 수요처 계약, 현지 직결형 소규모 수전해 등 여섯 항목은 EU 법제에도 없는 공통 공백으로 확인됐다.</p>
+    <p class="ab">입지 분석에서 울산 앞바다에는 수심 50m 미만의 고정식 가능 해역이 205㎢ 있었으나 동해·삼척에는 34~66㎢에 그쳤고, 그 대부분이 어업 또는 안전 용도구역과 겹쳤다. 2035년 설비비 기준으로 해상풍력 직결과 계통 전력을 섞어 운전하는 수전해의 LCOH는 정책 가격 기준으로 울산 4.65 USD/kg, 삼척 6.40 USD/kg, 순수 생산비용 기준으로 5.47과 7.43 USD/kg이다. 수입 암모니아 분해수소의 도착 단가(2030년 5.69~7.23, 2035년 5.05~5.79 USD/kg)와 비교하면 울산은 2030년에는 정책 가격 기준으로만 그 범위 안에 들고 2035년에는 두 기준 모두 범위 안에 들며, 삼척은 2035년에도 그 범위보다 높다. 서남해의 고정식 해역은 순수 생산비용 기준으로 울산보다 낮았으나, 수소를 원료로 쓰는 수요처가 배관 범위 안에 있는 해역은 완도·고흥 하나였다. 울산은 전력 출처, 지역 통합, 수요의 세 기준을 충족할 조건을 갖추었고 망 연동은 접속 여유와 접속 계약이라는 물리적 조건은 충족하나 직결형 사업의 지위와 제약전력 활용을 정한 조항이 없어 제도 조건은 충족하지 못했으며, 동해·삼척은 4개 기준 가운데 충족할 조건이 확인된 것은 없었다.</p>
+    <p class="ab">이 분석 결과를 토대로 클러스터 지정 당시 고려하지 않은 요소를 두 그룹으로 나눌 수 있다. 하나는 EU 법제가 요건으로 두고 있으나 한국 법제에 없는 4가지 기준이고, 다른 하나는 EU 법제에도 없으나 유럽 사업의 성립과 중단에서 확인된 6가지 항목이다. 이를 종합해 본 논문은 수소법 시행령의 특화단지 요건에 재생 발전 설비를 넣는 것, 제25조의5 시행령에 국산 청정수소의 비율과 지역 연계를 두는 것, 해상풍력법에서 수전해 직결형 사업의 지위를 정하고 전기사업법에 직결선 공급의 근거를 두는 것, 제약전력으로 생산한 수소의 인증, 등급제 안에서 재생전력 수전해 수소를 구별하는 것, 생산지 범위와 수입 거점의 요건화, 수전해 입지를 전력 계획과 해역 계획에 넣는 것, 수요처 계약을 지원 요건으로 두고 현지 직결형 소규모 수전해의 절차를 따로 두는 것의 8가지 제도를 제안했다. 이들 모두 새 법률의 제정 없이 시행령·고시 개정과 해상풍력 특별법·전기사업법의 일부 개정, 계획 수립만으로도 제도화될 수 있다. 생산지 판정의 순서로는 고정식 해상풍력이 가능한지를 먼저 보고, 가능하지 않으면 부유식 단가로 수소 생산 단가를 계산해 적합 여부를 정하는 방식을 제시했으며, 태양광은 발전 시간대가 한낮에 몰려 수전해 이용률을 확보하기 어려우므로 해상풍력의 대안이 되지 못한다는 점을 밝혔다.</p>
+    <p class="kw"><b>주제어</b> 생산지 중심 수소 경제, 그린수소, 해상풍력 연계 수전해, 퍼지집합 질적비교분석(fsQCA), 청정수소 인증, 수소 클러스터, 울산, 동해·삼척</p>
+
+    <details>
+      <summary>Abstract (English)</summary>
+      <p class="ab" lang="en" style="margin-top:10px">Korea's 2019 hydrogen cluster selection and 2024 specialized-complex designation followed the location of existing industries and did not ask where, and from which electricity, hydrogen would be produced. Donghae-Samcheok, assigned a storage-and-transport function, has no defined source or user for its hydrogen, and two offshore-wind-coupled electrolysis projects in Ulsan remain dormant. Nationwide, 106 offshore wind projects (36,132 MW) hold generation licences, but only 13.4 MW of renewable-powered electrolysis is in operation and none of it is coupled to offshore wind. This paper defines a configuration that co-locates renewable generation, electrolysis, and demand within one region as a "production-site-centered hydrogen economy," decomposed into four criteria: electricity source, regional integration, demand, and grid coordination. The spatial extent of a production site is the pipeline distance within which electrolytic hydrogen cost plus transport cost does not exceed the delivered cost of hydrogen cracked from imported ammonia. Forty European offshore-wind-coupled electrolysis projects from the IEA project database (June 2026) were analyzed by fuzzy-set qualitative comparative analysis, EU Delegated Regulations 2023/1184 and 2023/1185 were compared clause by clause with six Korean laws and notices, and fixed-bottom wind areas and the levelized cost of hydrogen (LCOH) were computed for both regions and, for comparison, for fixed-bottom areas in the southwest sea, on both a pure-cost and a policy-price basis. Realized projects were explained by two paths, port siting, secured offtake, local demand, small scale, and public support in conjunction, and small supported demonstrations without grid connection (intermediate solution: consistency 0.849, coverage 0.545), with secured offtake, small scale, and public support as the core combination; abandoned projects by large scale without public support and by grid connection without offtake (0.907, 0.656). All seven projects of 1 GW or more were abandoned, and no realized project exceeded 200 MW. No Korean provision makes any criterion a requirement, and six further gaps are shared with EU law. Ulsan, with licensed floating wind, petrochemical demand, and existing hydrogen pipelines, has 205 km² of fixed-bottom area and a 2035 LCOH of 4.65 USD/kg at policy prices and 5.47 USD/kg at pure cost, within the 5.05–5.79 USD/kg range of imported ammonia-derived hydrogen in 2035; Donghae-Samcheok, with no planned renewable supply or dedicated user, has 34–66 km² and 6.40–7.43 USD/kg. Among seas outside the clusters, Wando–Goheung is the only one that combines fixed-bottom resource with molecular demand within pipeline range. Eight measures are proposed, ranging from adding renewable generation and site extent to specialized-complex requirements and making offtake contracts a support condition, to certifying hydrogen produced from curtailed electricity. All can be achieved by amending decrees, notices, and the Offshore Wind Special Act and by formulating plans.</p>
+      <p class="kw" lang="en"><b>Keywords</b> production-site-centered hydrogen economy (PSCHE), green hydrogen, offshore-wind-coupled electrolysis, fsQCA, clean hydrogen certification, hydrogen cluster, Ulsan, Donghae–Samcheok</p>
+    </details>
+  </section>
+
+  <section id="figures">
+    <h2>그림으로 보는 결과</h2>
+    <div class="grid2">
+      <figure class="card">
+        <svg viewBox="0 0 420 250" role="img" aria-label="네 해역의 입지 점수: 울산 89.5, 삼척 남부 대륙붕 63.5, 삼척 남부 외측 60.5, 동해시·삼척 북부 48.5">
+          <g font-family="Noto Sans KR, sans-serif" font-size="12" fill="currentColor">
+            <text x="10" y="18" font-size="13" font-weight="700">네 해역의 입지 점수(100점 만점)</text>
+            <!-- bars -->
+            <g>
+              <text x="10" y="58">울산 부유식</text>
+              <rect x="150" y="44" width="250" height="18" rx="3" fill="var(--line)"/>
+              <rect x="150" y="44" width="223.75" height="18" rx="3" fill="var(--u)"/>
+              <text x="380" y="58" font-weight="700">89.5</text>
+            </g>
+            <g>
+              <text x="10" y="100">삼척 남부 대륙붕</text>
+              <rect x="150" y="86" width="250" height="18" rx="3" fill="var(--line)"/>
+              <rect x="150" y="86" width="158.75" height="18" rx="3" fill="var(--s1)"/>
+              <text x="316" y="100" font-weight="700">63.5</text>
+            </g>
+            <g>
+              <text x="10" y="142">삼척 남부 외측</text>
+              <rect x="150" y="128" width="250" height="18" rx="3" fill="var(--line)"/>
+              <rect x="150" y="128" width="151.25" height="18" rx="3" fill="var(--s2)"/>
+              <text x="308" y="142" font-weight="700">60.5</text>
+            </g>
+            <g>
+              <text x="10" y="184">동해시·삼척 북부</text>
+              <rect x="150" y="170" width="250" height="18" rx="3" fill="var(--line)"/>
+              <rect x="150" y="170" width="121.25" height="18" rx="3" fill="var(--d)"/>
+              <text x="278" y="184" font-weight="700">48.5</text>
+            </g>
+            <text x="10" y="222" font-size="11" fill="var(--muted)">풍속·이용률 30, 수심·계류 15, 양륙·접속 거리 15, 접속 여유 15, 용도구역 적합성 15, 저질 5, 사업 단계 5</text>
+            <text x="10" y="238" font-size="11" fill="var(--muted)">가중치를 바꾼 17개 시나리오 모두에서 순위는 같다(표 5-2·5-3)</text>
+          </g>
+        </svg>
+        <figcaption>울산은 수심·계류, 접속 여유, 저질, 사업 단계에서 만점이고 양륙 거리만 낮다. 동해·삼척 세 해역은 풍속·이용률과 접속 여유에서 점수가 낮다.</figcaption>
+      </figure>
+
+      <figure class="card">
+        <svg viewBox="0 0 420 250" role="img" aria-label="혼합 운전 LCOH 추이와 수입 분해수소 도착 단가: 울산은 2035년에 수입 단가 범위 안, 삼척은 범위 위">
+          <g font-family="Noto Sans KR, sans-serif" font-size="12" fill="currentColor">
+            <text x="10" y="18" font-size="13" font-weight="700">수소 단가(혼합 운전, USD/kg)와 수입 단가</text>
+            <!-- axes: x 2026,2030,2035 at 80,220,360 ; y 3..13 -> 210..40 (17px per USD) -->
+            <line x1="60" y1="210" x2="390" y2="210" stroke="var(--line)"/>
+            <line x1="60" y1="40" x2="60" y2="210" stroke="var(--line)"/>
+            <g fill="var(--muted)" font-size="11">
+              <text x="52" y="214" text-anchor="end">3</text>
+              <text x="52" y="146" text-anchor="end">7</text>
+              <text x="52" y="78" text-anchor="end">11</text>
+              <text x="80" y="228" text-anchor="middle">2026</text>
+              <text x="220" y="228" text-anchor="middle">2030</text>
+              <text x="360" y="228" text-anchor="middle">2035</text>
+            </g>
+            <!-- import band: 2030 5.69–7.23 -> y 164.1..137.9 ; 2035 5.05–5.79 -> y 175.2..162.6 ; 2026 point 9.00 -> y 108 -->
+            <polygon points="220,137.9 360,162.6 360,175.2 220,164.1" fill="var(--band)" opacity="0.18"/>
+            <circle cx="80" cy="108" r="3.5" fill="var(--band)" opacity="0.6"/>
+            <text x="226" y="186" font-size="10.5" fill="var(--muted)">수입 도착 단가 범위</text>
+            <!-- Samcheok B: 12.47, 10.11, 7.43 -> y 49.0, 89.1, 134.7 -->
+            <polyline points="80,49.0 220,89.1 360,134.7" fill="none" stroke="var(--s1)" stroke-width="2.2"/>
+            <!-- Samcheok A: 11.44, 9.34, 6.40 -> y 66.5, 102.2, 152.2 -->
+            <polyline points="80,66.5 220,102.2 360,152.2" fill="none" stroke="var(--s1)" stroke-width="2.2" stroke-dasharray="5 4"/>
+            <!-- Ulsan B: 9.54, 7.64, 5.47 -> y 98.8, 131.1, 168.0 -->
+            <polyline points="80,98.8 220,131.1 360,168.0" fill="none" stroke="var(--u)" stroke-width="2.4"/>
+            <!-- Ulsan A: 8.73, 7.03, 4.65 -> y 112.6, 141.5, 181.95 -->
+            <polyline points="80,112.6 220,141.5 360,181.95" fill="none" stroke="var(--u)" stroke-width="2.4" stroke-dasharray="5 4"/>
+            <g font-size="10.5" font-weight="700">
+              <text x="366" y="138" fill="var(--s1)">7.43</text>
+              <text x="366" y="156" fill="var(--s1)">6.40</text>
+              <text x="366" y="171" fill="var(--u)">5.47</text>
+              <text x="366" y="186" fill="var(--u)">4.65</text>
+            </g>
+          </g>
+        </svg>
+        <div class="legend">
+          <span><i style="background:var(--u)"></i>울산(실선 순수 생산비용, 점선 정책 가격)</span>
+          <span><i style="background:var(--s1)"></i>삼척 남부</span>
+          <span><i style="background:var(--band);opacity:.4"></i>수입 암모니아 분해수소 도착 단가</span>
+        </div>
+        <figcaption>수전해 용량비 0.5, 잉여 전력 계통 판매, 압축 현지 저장. 2026년의 수입 단가 점(9.00)은 H2Global 1차 경매가를 환산한 값이다. 울산은 2035년에 두 기준 모두 수입 단가 범위(5.05~5.79) 안에 들고, 삼척은 범위 위에 머문다(표 5-9·5-10).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="hypotheses">
+    <h2>가설과 판정</h2>
+    <div class="tbl">
+      <table class="verdict">
+        <thead><tr><th>가설</th><th>내용</th><th>판정</th></tr></thead>
+        <tbody>
+          <tr><td>H1</td><td>유럽에서 상업 규모로 성립한 사업은 전용 수요처를 확보했고, 중단된 사업은 수요처를 확보하지 못했으며, 단가가 낮은 배치를 택한 사업도 수요처가 없으면 중단됐다.</td><td>단서를 붙여 지지. 수요처를 확보하고도 공적 지원이 없는 5건은 중단됐고, '소규모'가 핵심 조합에 든 것은 200MW를 넘는 상업 사업이 아직 성립한 예가 없기 때문이며, 규모 조건을 빼면 핵심 조합은 수요처 확보와 공적 지원으로 줄어든다.</td></tr>
+          <tr><td>H2</td><td>한국 법제에는 전력 출처·지역 통합·수요·망 연동을 요건으로 두는 조항이 없다.</td><td>지지. 전력 출처 '약함', 지역 통합 '없음', 수요·망 연동 '약함'. 여섯 항목은 EU 법제에도 없는 공통 공백.</td></tr>
+          <tr><td>H3</td><td>울산은 전력 출처·지역 통합·수요의 조건을 갖추고 망 연동은 미확인이며, 동해·삼척은 어느 기준도 충족할 조건이 확인되지 않는다. 울산의 단가는 2035년에 수입 단가 범위에 들고 동해·삼척은 들지 못한다.</td><td>울산의 망 연동 기준을 제외하고 지지. 망 연동은 물리적 조건(접속 여유, 접속 계약)은 충족하고 제도 조건은 충족하지 못했다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="data">
+    <h2>자료와 코드</h2>
+    <p class="small">본문의 표·부록과 저장소 파일의 대응입니다. 파일은 <a href="https://github.com/imioim/hydrogen/tree/main/data">GitHub 저장소의 <code>data/</code> 폴더</a>에 있고, 파일별 출처와 이용 조건은 <a href="https://github.com/imioim/hydrogen/blob/main/data/README.md"><code>data/README.md</code></a>에 있습니다.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>본문</th><th>내용</th><th>파일</th></tr></thead>
+        <tbody>
+          <tr><td>표 3-1, 부록 G</td><td>해상풍력 발전사업허가 106건 36,132MW(2026년 10월)</td><td><a href="https://github.com/imioim/hydrogen/blob/main/data/05_korea/offshore_permits_list_2026-10.csv">offshore_permits_list_2026-10.csv</a>, <a href="https://github.com/imioim/hydrogen/blob/main/data/05_korea/offshore_permits_by_region_2026-10.csv">by_region</a>, <a href="https://github.com/imioim/hydrogen/blob/main/data/05_korea/offshore_permits_by_year_2026-10.csv">by_year</a></td></tr>
+          <tr><td>표 3-2, 부록 H</td><td>한국 재생전력 수전해 사업 19건 코딩표</td><td><a href="https://github.com/imioim/hydrogen/blob/main/data/05_korea/korea_coding_tables_v2.xlsx">korea_coding_tables_v2.xlsx</a></td></tr>
+          <tr><td>표 3-3, 부록 I</td><td>세계 수전해 사업의 상태와 규모(IEA DB 2026년 6월 집계)</td><td><a href="https://github.com/imioim/hydrogen/tree/main/data/07_global">data/07_global/</a></td></tr>
+          <tr><td>표 3-4, 부록 A</td><td>유럽 사례 47건 코딩표와 퍼지집합 소속값(v6)</td><td><a href="https://github.com/imioim/hydrogen/blob/main/data/01_cases/european_cases_coding_v6.xlsx">european_cases_coding_v6.xlsx</a>, <a href="https://github.com/imioim/hydrogen/blob/main/data/01_cases/fsqca_input_v6.csv">fsqca_input_v6.csv</a></td></tr>
+          <tr><td>표 4-1~4-6, 부록 B</td><td>fsQCA 실행 스크립트, 결과 원문, 강건성 검정</td><td><a href="https://github.com/imioim/hydrogen/blob/main/data/01_cases/fsqca_run_v6.R">fsqca_run_v6.R</a>, <a href="https://github.com/imioim/hydrogen/blob/main/data/01_cases/result_v6.txt">result_v6.txt</a>, <a href="https://github.com/imioim/hydrogen/blob/main/data/01_cases/robustness_v6.txt">robustness_v6.txt</a>, <a href="https://github.com/imioim/hydrogen/blob/main/data/01_cases/README_v6.md">README_v6.md</a></td></tr>
+          <tr><td>표 4-8·4-9, 부록 F</td><td>EU–한국 법제 대조표</td><td><a href="https://github.com/imioim/hydrogen/blob/main/data/02_legal/legal_comparison_v1.xlsx">legal_comparison_v1.xlsx</a></td></tr>
+          <tr><td>표 5-1~5-3, 부록 C</td><td>네 해역의 수심·용도구역·풍황·접속점, 점수와 가중치 시나리오</td><td><a href="https://github.com/imioim/hydrogen/blob/main/data/03_site/bathymetry_zoning_v2.xlsx">bathymetry_zoning_v2.xlsx</a>, <a href="https://github.com/imioim/hydrogen/blob/main/data/03_site/wind_resource_cf.xlsx">wind_resource_cf.xlsx</a>, <a href="https://github.com/imioim/hydrogen/blob/main/data/03_site/grid_connection_points.xlsx">grid_connection_points.xlsx</a>, <a href="https://github.com/imioim/hydrogen/blob/main/data/03_site/site_ranking_v2.xlsx">site_ranking_v2.xlsx</a>, <a href="https://github.com/imioim/hydrogen/tree/main/data/03_site/bada">bada/</a>, <a href="https://github.com/imioim/hydrogen/tree/main/data/03_site/msp_zones">msp_zones/</a></td></tr>
+          <tr><td>표 3-5, 표 5-4~5-6, 부록 D</td><td>LCOH 모형(운전 방식·용량비·저장·하이브리드·제약전력)과 2019년 시간별 이용률</td><td><a href="https://github.com/imioim/hydrogen/blob/main/data/04_lcoh/lcoh_model_v5.py">lcoh_model_v5.py</a>, <a href="https://github.com/imioim/hydrogen/blob/main/data/04_lcoh/lcoh_results_v5.csv">lcoh_results_v5.csv</a>, <a href="https://github.com/imioim/hydrogen/blob/main/data/04_lcoh/lcoh_solar_only_v5.csv">lcoh_solar_only_v5.csv</a>, <a href="https://github.com/imioim/hydrogen/tree/main/data/04_lcoh">wind_*/solar_*_2019.csv</a></td></tr>
+          <tr><td>표 5-7·5-8</td><td>클러스터 밖 해역(서남해·제주)의 고정식 자원과 네 기준 판정</td><td><a href="https://github.com/imioim/hydrogen/blob/main/data/06_other_seas/fixed_bottom_table_gwa.csv">fixed_bottom_table_gwa.csv</a>, <a href="https://github.com/imioim/hydrogen/blob/main/data/04_lcoh/lcoh_sites_v6.py">lcoh_sites_v6.py</a>, <a href="https://github.com/imioim/hydrogen/blob/main/data/04_lcoh/lcoh_sites_v6_two_tier.csv">lcoh_sites_v6_two_tier.csv</a></td></tr>
+          <tr><td>표 5-9~5-11, 부록 E</td><td>수입 암모니아 분해수소 도착 단가(2026·2030·2035)</td><td><a href="https://github.com/imioim/hydrogen/blob/main/data/04_lcoh/imported_hydrogen_delivered_cost_v2.xlsx">imported_hydrogen_delivered_cost_v2.xlsx</a></td></tr>
+          <tr><td>7.4절</td><td>제주 풍력 설비·발전량·출력제어 시계열</td><td><a href="https://github.com/imioim/hydrogen/tree/main/data/05_korea">data/05_korea/jeju_*</a></td></tr>
+          <tr><td>그림 5-1, 5.1절</td><td>풍속·수심 지도, 해저지질도 참고 화면</td><td><a href="https://github.com/imioim/hydrogen/tree/main/figures">figures/</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>재현</h3>
+    <pre>Rscript data/01_cases/fsqca_run_v6.R          # fsQCA (R, QCA 패키지; UTF-8 로캘, 입력 CSV와 같은 폴더에서)
+python data/04_lcoh/lcoh_model_v5.py          # LCOH 울산·삼척 (numpy, pandas; ninja CSV와 같은 폴더에서)
+python data/04_lcoh/lcoh_sites_v6.py          # 클러스터 밖 해역 비교</pre>
+    <p class="note">입지 계산 절차는 <code>bathymetry_zoning_v2.xlsx</code>의 '방법' 시트에 있습니다(geopandas, shapely, scipy). 격자 원자료(약 180MB)는 저장소에 두지 않았으며 요청 시 제공합니다.</p>
+
+    <h3>이용 조건</h3>
+    <ul class="small">
+      <li>저자 작성 파일(코딩표, 스크립트, 결과표, 계산 시트, 지도 그림): CC BY 4.0</li>
+      <li>IEA Hydrogen Production and Infrastructure Projects Database(2026년 6월판): CC BY 4.0, IEA 출처 표기</li>
+      <li>Renewables.ninja 시계열 CSV: CC BY-NC 4.0</li>
+      <li>BADA2024 수심, 해양공간관리계획 공간정보, 해저지질도 화면: 각 기관(국립해양조사원, 해양수산부, 한국지질자원연구원)의 공공데이터 이용 조건</li>
+    </ul>
+  </section>
+
+  <section id="cite">
+    <h2>인용</h2>
+    <p class="small">임정혁 (2026). '생산지 중심 수소 경제' 명제로 본 한국 그린수소 정책의 공백과 재설계 — 유럽 해상풍력 연계 수전해 사례의 입지 조건 분석. 게재 전 공개 원고(v6.1), 아주대학교 대학원 과학기술정책학과. https://github.com/imioim/hydrogen</p>
+    <details>
+      <summary>BibTeX</summary>
+<pre>@unpublished{im2026psche,
+  author = {Im, Junghyuk},
+  title  = {Production-Site-Centered Hydrogen Economy: Policy Gaps and Redesign of Korea's Green Hydrogen Clusters --- Evidence from Offshore-Wind-Coupled Electrolysis Projects in Europe},
+  year   = {2026},
+  month  = {12},
+  note   = {Preprint, v6.1. Department of Science and Technology Policy, Ajou University},
+  url    = {https://github.com/imioim/hydrogen}
+}</pre>
+    </details>
+    <p class="note" style="margin-top:12px">이 원고는 학술지 투고 전 공개본입니다. 게재가 확정되면 서지 정보와 DOI를 이 자리에 적습니다.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>임정혁 · 아주대학교 대학원 과학기술정책학과 · <a href="https://github.com/imioim/hydrogen">github.com/imioim/hydrogen</a><br>
+    본문과 그림: CC BY 4.0. 마지막 갱신 2026-12-07.</p>
+  </div>
+</footer>
+</body>
+</html>

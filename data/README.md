@@ -1,10 +1,10 @@
-# hydrogen-policy-korea — 데이터와 코드 / Data and code
+# hydrogen — 데이터와 코드 / Data and code
 
 논문: '생산지 중심 수소 경제' 명제로 본 한국 그린수소 정책의 공백과 재설계 — 유럽 해상풍력 연계 수전해 사례의 입지 조건 분석 (울산·동해삼척 클러스터)
 Paper: Gaps and redesign of Korea's green hydrogen policy under the 'production-site-centred hydrogen economy' proposition — site conditions of European offshore-wind-linked electrolysis cases, applied to the Ulsan and Donghae–Samcheok clusters.
 
 저자 / Author: 임정혁 (Im Jeong-hyuk), Ajou University.  
-기준일 / As of: 2026-12-02. 분석 기준일 / Analysis date: 2026-11-22 (fsQCA v5), 2026-11-29 (한국 현황·클러스터 밖 해역), 2026-12-02 (LCOH v5·v6 재계산).
+기준일 / As of: 2026-12-07 (논문 v6.1). 분석 기준일 / Analysis date: 2026-12-02 (fsQCA v6, LCOH v5·입지별 비교 v6 재계산), 2026-11-29 (한국 현황·클러스터 밖 해역).
 
 학술 논문 PDF는 저작권에 따라 포함하지 않았다. IEA 데이터베이스 원본은 CC BY 4.0으로 공개되어 있어 포함했다.  
 Journal article PDFs are not included (copyright). The IEA database files are included under their CC BY 4.0 licence.
@@ -15,7 +15,18 @@ Journal article PDFs are not included (copyright). The IEA database files are in
 
 ### data/01_cases — 유럽 사례 fsQCA / European cases, fsQCA
 
-현재 분석은 v5(2026-11-22)다. v5는 v4와 같은 40건·같은 코딩을 쓰고 조건에서 ONSHORE(수전해 위치)만 뺀 6개 조건 분석이다. v2~v4 파일은 이력으로 남긴다. / Current analysis is v5 (same 40 cases and coding as v4, ONSHORE dropped from the conditions, 6 conditions); v2–v4 files are kept as history.
+현재 분석은 v6(2026-12-02)다. v6는 v5와 같은 40건·6개 조건(PORT, GRID, OFFTAKE, LOCAL, SMALL, SUPPORT)을 쓰되, OFFTAKE(전용 수요처) 보정 규칙을 "구속력 있는 계약 또는 컨소시엄 구성원이 최종 수요처 1 / 양해각서 0.33 / 없음 0"으로 넓혀 5건(9 Hyoffwind, 30 RWE–ArcelorMittal, 32·34 Gigastack 1·2, 43 NortH2)을 0.33→1로 재코딩했다. 논문 v6.1의 표 4-1~4-6과 부록 A·B는 v6 결과다. v2~v5 파일은 이력으로 남긴다. / Current analysis is v6 (same 40 cases and 6 conditions as v5; OFFTAKE recoded to 1 where a consortium member is the end user, 5 cases). Tables 4-1 to 4-6 and Appendices A–B of the paper (v6.1) report v6; v2–v5 files are kept as history.
+
+| 파일 | 내용 | 출처·비고 |
+|---|---|---|
+| european_cases_coding_v6.xlsx | 47건 코딩표 v6(시트: 코딩표, 코딩 지침, fsQCA 설계, fsQCA 소속값). D1(OFFTAKE) 열과 비고를 v6 규칙으로 갱신 | IEA DB 발췌 + 저자 코딩 |
+| fsqca_input_v6.csv | R 입력(40+7건). OFFTAKE 5건 재코딩 외 v5와 같음 | 저자 |
+| fsqca_run_v6.R | v6 실행 스크립트. 필요조건, 진리표(0.75/0.5/n≥2), 복잡해·절약해·중간해, 중단(1−OUT), 강건성(0.80·0.85, n≥1, 47건, 휴면·보류 제외 28건, 규모 경계 1GW·규모 제외) | 저자 |
+| result_v6.txt | v6 실행 결과 원문(본 분석·중단·강건성). 논문 표 4-1~4-6, 부록 B | 저자 실행 |
+| robustness_v6.txt | 추가 강건성(국가 보조금 0.67/1, 7개 조건, 규모 경계) | 저자 실행 |
+| README_v6.md | v6 변경 요약 | 저자 |
+
+v5 이하 파일:
 
 | 파일 | 내용 | 출처·비고 |
 |---|---|---|
@@ -23,8 +34,8 @@ Journal article PDFs are not included (copyright). The IEA database files are in
 | european_cases_coding_v4.xlsx | 47건 코딩표 v4(시트: 코딩표, 코딩 지침, fsQCA 설계, fsQCA 소속값). 본 분석 40건. 제외 7건: 실체·전력원 미확인 3건(8 HEAL, 14 Lowestoft, 28 Mukran), 해상풍력 연계가 아닌 4건(2 Brande 육상풍력 직결, 3 OceanH2 실험실 규모, 6 Deep Purple 육상 파일럿, 7 HyPilot 계통 전력 시험). 재코딩: 15 SUPPORT 1(IPCEI Waterstof), 18·19 SUPPORT 0.55(니더작센주 보조금)·LOCAL 1(같은 부지 사용), 9 OFFTAKE 0.33(구속력 있는 공급계약 미확인), 24·36 SMALL 0.67(발표 규모 100MW). 21은 덴마크 PtX 입찰 선정 확인으로 0.55 유지, 5는 중단 근거 없어 0.6 유지 | IEA DB에서 발췌한 필드 + 저자 코딩. 근거 URL과 확인일은 '코딩 비고' 열 |
 | fsqca_input_v5.csv | R 입력(40+7건). 열은 v4와 같고 ONSHORE 열은 기록용 | 저자 |
 | fsqca_run_v5.R | v5 실행 스크립트(6개 조건). 필요조건, 진리표(0.75/0.5/n≥2), 복잡해·절약해·중간해, 중단(1−OUT), 강건성(0.80·0.85, n≥1, 47건, 휴면·보류 제외 28건) | 저자 |
-| result_v5.txt, xyplot_offtake_v5.pdf | v5 실행 결과 원문, OFFTAKE–OUT XY 도표 | 저자 실행 |
-| fsqca_result_tables_v5.xlsx | v5 결과표(설정, 필요조건, 진리표 성립·중단, 해 전체, 강건성). 논문 표 4-1~4-6, 부록 B | 저자 |
+| result_v5.txt, xyplot_offtake_v5.pdf | v5 실행 결과 원문, OFFTAKE–OUT XY 도표 | 이력 |
+| fsqca_result_tables_v5.xlsx | v5 결과표(설정, 필요조건, 진리표 성립·중단, 해 전체, 강건성) | 이력 |
 | fsqca_input_v4.csv | R 입력 v4(7조건) | 이력 |
 | fsqca_run_v4.R, result_v4.txt, fsqca_result_tables_v4.xlsx | v4 스크립트·결과·결과표(7조건) | 이력 |
 | european_cases_coding_final.xlsx | v3 코딩표(본 분석 44건, 제외 후보 3건). 2026-11-09 수정: DEMO 8건 성립 소속값 0.8→0.6, 27·35번 비고 보완 | 이력 |
@@ -67,11 +78,11 @@ Journal article PDFs are not included (copyright). The IEA database files are in
 | 파일 | 내용 | 출처·비고 |
 |---|---|---|
 | offshore_permits_list_2026-10.csv | 발전사업허가대장(2026-10-28)의 해상풍력 106건 36,132MW(취소·반납 8건 3,767MW 포함). 용량은 원허가 기준 | 기후에너지환경부 전기위원회 「3MW초과 발전사업 허가대장」, 저자 추출. 논문 부록 G |
-| offshore_permits_by_region_2026-10.csv, offshore_permits_by_year_2026-10.csv | 지역별·연도별 집계 | 저자. 논문 표 3-3 |
-| korea_coding_tables_v2.xlsx | K1 해상풍력 106건(추진현황 매칭 28건, 입찰·반납), K2 재생전력 수전해 19건 코딩표(OUT·PORT·GRID·OFFTAKE·LOCAL·SMALL·SUPPORT, 전력원·공급 방식·수요처·출처), K2 코딩 기준. v2: SMALL 구간을 부록 A와 통일, 평창·보령 상태 갱신 | 저자. 논문 표 3-4, 부록 H |
+| offshore_permits_by_region_2026-10.csv, offshore_permits_by_year_2026-10.csv | 지역별·연도별 집계 | 저자. 논문 표 3-1 |
+| korea_coding_tables_v2.xlsx | K1 해상풍력 106건(추진현황 매칭 28건, 입찰·반납), K2 재생전력 수전해 19건 코딩표(OUT·PORT·GRID·OFFTAKE·LOCAL·SMALL·SUPPORT, 전력원·공급 방식·수요처·출처), K2 코딩 기준. v2: SMALL 구간을 부록 A와 통일, 평창·보령 상태 갱신 | 저자. 논문 표 3-2, 부록 H |
 | jeju_wind_hourly_2019-12_2025-12.csv | 제주 풍력 시간별 발전량(두 KPX 자료 병합; 2025년 3월 이후 '급전가능 재생에너지' 재분류로 풍력 열 감소) | 전력거래소 공공데이터, 저자 병합 |
 | jeju_wind_curtailment_hourly_2021-01_2024-05.csv, jeju_wind_yearly_summary.csv | 제주 풍력 출력제어 시간별 자료와 연도별 요약(출력제어율 2021 2.2%, 2022 4.3%, 2023 4.9%) | 전력거래소 공공데이터, 저자 집계 |
-| jeju_wind_capacity_2024.csv | 제주 풍력 설비 목록(2024-12-31, 25개소 418.89MW) | 공공데이터 |
+| jeju_wind_capacity_2024.csv | 제주 풍력 설비 목록(2024-12-31, 25개소 418.89MW). 논문 7.4절은 전력거래소 「2024년 연간 제주지역 전력계통 운영실적」의 422MW를 쓴다 | 공공데이터 |
 | h2hub_stats_2026-11-15.xlsx | 수소 생산량·배관·충전소·수소차·전문기업 통계 정리(출처 시트) | 수소경제 종합정보포털 등, 저자 정리 |
 
 ### data/06_other_seas — 클러스터 밖 해역 / Seas outside the clusters (2026-11-29 추가)
@@ -86,12 +97,12 @@ Journal article PDFs are not included (copyright). The IEA database files are in
 ### data/07_global — 세계 수전해 사업 집계 / Global electrolysis summary (2026-11-29 추가)
 | 파일 | 내용 | 출처·비고 |
 |---|---|---|
-| global_electrolysis_by_size_status_2026-06.csv | 규모 구간(<10, 10~100, 100~1,000, ≥1,000MW)별 상태(가동·투자결정·건설·실증·타당성·구상·휴면·보류·취소·폐지) 건수. 용량 기재 2,103건 | IEA DB 2026-06에서 저자 집계. 논문 표 3-5, 부록 I |
+| global_electrolysis_by_size_status_2026-06.csv | 규모 구간(<10, 10~100, 100~1,000, ≥1,000MW)별 상태(가동·투자결정·건설·실증·타당성·구상·휴면·보류·취소·폐지) 건수. 용량 기재 2,103건 | IEA DB 2026-06에서 저자 집계. 논문 표 3-3, 부록 I |
 | global_operating_100MW_2026-06.csv | 가동 100MW 이상 8건(IEA 기재 필드) | 같음 |
 | global_offshorewind_100MW_status_2026-06.csv | 해상풍력 연계 100MW 이상 62건의 상태 분포 | 같음 |
 
 ## 재현 / Reproduction
-- fsQCA: `Rscript data/01_cases/fsqca_run_v5.R` (fsqca_input_v5.csv와 같은 폴더에서). 입력 CSV가 UTF-8(BOM)이므로 UTF-8 로캘에서 실행한다. Linux/macOS: `LC_ALL=C.UTF-8 Rscript fsqca_run_v5.R`; Windows PowerShell: 실행 전 `$env:LANG="ko_KR.UTF-8"`. 로캘이 맞지 않으면 R이 25행만 읽고 멈춘다.
+- fsQCA: `Rscript data/01_cases/fsqca_run_v6.R` (fsqca_input_v6.csv와 같은 폴더에서). 입력 CSV가 UTF-8(BOM)이므로 UTF-8 로캘에서 실행한다. Linux/macOS: `LC_ALL=C.UTF-8 Rscript fsqca_run_v6.R`; Windows PowerShell: 실행 전 `$env:LANG="ko_KR.UTF-8"`. 로캘이 맞지 않으면 R이 25행만 읽고 멈춘다.
 - LCOH: `python data/04_lcoh/lcoh_model_v5.py` (ninja CSV 4개와 같은 폴더), 입지별 비교 `python data/04_lcoh/lcoh_sites_v6.py`. numpy, pandas 필요.
 - 입지: bathymetry_zoning_v2.xlsx '방법' 시트의 절차. geopandas, shapely, scipy 사용.
 
@@ -103,6 +114,8 @@ Journal article PDFs are not included (copyright). The IEA database files are in
 - KIGAM 화면 캡처: 참고용, 원자료는 지오빅데이터 오픈플랫폼(https://data.kigam.re.kr).
 
 ## 변경 기록 / Changelog
+- 2026-12-07: 논문 v6.1 확정. 저장소 이름을 hydrogen으로 바꾸고 소개 페이지(docs/), 논문 PDF(paper/), CITATION.cff, LICENSE.md 추가. data/README의 01_cases 항목을 v6 기준으로 갱신.
+- 2026-12-02: fsQCA v6. OFFTAKE 보정 규칙을 컨소시엄 수요처까지 넓혀 5건 재코딩(9, 30, 32, 34, 43). 입력·스크립트·결과·강건성·코딩표 v6 추가.
 - 2026-12-02: 울산 풍력 시계열 지점을 허가 사업 해역(35.45N 130.1E)으로 옮기고 LCOH v5·입지별 비교 v6 결과 재계산(울산 혼합 0.5 −0.06~−0.08, 직결 0.5·0.7 +0.01~+0.04 USD/kg; 용량비 1.0·PPA·삼척 변화 없음). 보정 지수 울산 a=0.603→0.635.
 - 2026-11-29: fsQCA v5(6개 조건, ONSHORE 제외) 입력·스크립트·결과 추가. LCOH v5(환율 1,350원)·입지별 비교 v6(서남해·추자 고정식, 순수 생산비용·정책 가격 두 기준) 추가. 수입 도착 단가 v2(2026·2035년 열). 05_korea(허가대장 106건 집계, 한국 수전해 19건 코딩표, 제주 풍력·출력제어 시계열), 06_other_seas(고정식 자원표·지도), 07_global(IEA DB 수전해 집계) 신설.
 - 2026-11-16: fsQCA v4. 해상풍력 연계가 아닌 4건(2, 3, 6, 7) 제외로 본 분석 40건. 재코딩 6건(9, 15, 18, 19, 24, 36)을 사업자·정부 원자료로 확인해 반영, 5·21은 확인 뒤 유지. 코딩표·입력·스크립트·결과·결과표 v4 추가, v3 파일은 이력으로 보존. IEA DB 원본 2종 추가(CC BY 4.0). 수입 수소 비교 기준에서 2023년 열 제외(가정으로 재현되지 않음). 법령 대조표의 11차 전력수급기본계획 행 확인 사항 기록.

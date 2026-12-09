@@ -21,9 +21,11 @@ Journal article PDFs are not included (copyright). The IEA database files are in
 |---|---|---|
 | european_cases_coding_v6.xlsx | 47건 코딩표 v6(시트: 코딩표, 코딩 지침, fsQCA 설계, fsQCA 소속값). D1(OFFTAKE) 열과 비고를 v6 규칙으로 갱신 | IEA DB 발췌 + 저자 코딩 |
 | fsqca_input_v6.csv | R 입력(40+7건). OFFTAKE 5건 재코딩 외 v5와 같음 | 저자 |
-| fsqca_run_v6.R | v6 실행 스크립트. 필요조건, 진리표(0.75/0.5/n≥2), 복잡해·절약해·중간해, 중단(1−OUT), 강건성(0.80·0.85, n≥1, 47건, 휴면·보류 제외 28건, 규모 경계 1GW·규모 제외) | 저자 |
+| fsqca_run_v6.R | v6 실행 스크립트. 필요조건, 진리표(0.75/0.5/n≥2), 복잡해·절약해·중간해, 중단(1−OUT), 강건성(0.80·0.85, n≥1, 47건, 휴면·보류 제외 28건) | 저자 |
 | result_v6.txt | v6 실행 결과 원문(본 분석·중단·강건성). 논문 표 4-1~4-6, 부록 B | 저자 실행 |
-| robustness_v6.txt | 추가 강건성(국가 보조금 0.67/1, 7개 조건, 규모 경계) | 저자 실행 |
+| robustness_v6.txt | 추가 강건성(국가 보조금 0.67/1에 따른 성립해, 7개 조건) | 저자 실행 |
+| robustness2_v6.R | 추가 강건성 실행 스크립트(휴면·보류 제외 28건 행당 1건, 규모 경계 1GW, 규모 조건 제외, 국가 보조금 0.67/1에 따른 중단해) | 저자 |
+| robustness2_v6.txt | robustness2_v6.R 실행 결과 원문. 논문 표 4-6의 해당 행 | 저자 실행 |
 | README_v6.md | v6 변경 요약 | 저자 |
 
 v5 이하 파일:

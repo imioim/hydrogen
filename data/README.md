@@ -4,7 +4,7 @@
 Paper: Gaps and redesign of Korea's green hydrogen policy under the 'production-site-centred hydrogen economy' proposition — site conditions of European offshore-wind-linked electrolysis cases, applied to the Ulsan and Donghae–Samcheok clusters.
 
 저자 / Author: 임정혁 (Im Jeong-hyuk), Ajou University.  
-기준일 / As of: 2026-12-09 (논문 v6.3). 분석 기준일 / Analysis date: 2026-12-02 (fsQCA v6, LCOH v5·입지별 비교 v6 재계산), 2026-11-29 (한국 현황·클러스터 밖 해역).
+기준일 / As of: 2026-12-09 (논문 v6.4). 분석 기준일 / Analysis date: 2026-12-02 (fsQCA v6, LCOH v5·입지별 비교 v6 재계산), 2026-11-29 (한국 현황·클러스터 밖 해역).
 
 학술 논문 PDF는 저작권에 따라 포함하지 않았다. IEA 데이터베이스 원본은 CC BY 4.0으로 공개되어 있어 포함했다.  
 Journal article PDFs are not included (copyright). The IEA database files are included under their CC BY 4.0 licence.
@@ -15,7 +15,7 @@ Journal article PDFs are not included (copyright). The IEA database files are in
 
 ### data/01_cases — 유럽 사례 fsQCA / European cases, fsQCA
 
-현재 분석은 v6(2026-12-02)다. v6는 v5와 같은 40건·6개 조건(PORT, GRID, OFFTAKE, LOCAL, SMALL, SUPPORT)을 쓰되, OFFTAKE(전용 수요처) 보정 규칙을 "구속력 있는 계약 또는 컨소시엄 구성원이 최종 수요처 1 / 양해각서 0.33 / 없음 0"으로 넓혀 5건(9 Hyoffwind, 30 RWE–ArcelorMittal, 32·34 Gigastack 1·2, 43 NortH2)을 0.33→1로 재코딩했다. 논문 v6.3의 표 4-1~4-6과 부록 A·B는 v6 결과다. v2~v5 파일은 이력으로 남긴다. / Current analysis is v6 (same 40 cases and 6 conditions as v5; OFFTAKE recoded to 1 where a consortium member is the end user, 5 cases). Tables 4-1 to 4-6 and Appendices A–B of the paper (v6.3) report v6; v2–v5 files are kept as history.
+현재 분석은 v6(2026-12-02)다. v6는 v5와 같은 40건·6개 조건(PORT, GRID, OFFTAKE, LOCAL, SMALL, SUPPORT)을 쓰되, OFFTAKE(전용 수요처) 보정 규칙을 "구속력 있는 계약 또는 컨소시엄 구성원이 최종 수요처 1 / 양해각서 0.33 / 없음 0"으로 넓혀 5건(9 Hyoffwind, 30 RWE–ArcelorMittal, 32·34 Gigastack 1·2, 43 NortH2)을 0.33→1로 재코딩했다. 논문 v6.4의 표 4-1~4-6과 부록 A·B는 v6 결과다. v2~v5 파일은 이력으로 남긴다. / Current analysis is v6 (same 40 cases and 6 conditions as v5; OFFTAKE recoded to 1 where a consortium member is the end user, 5 cases). Tables 4-1 to 4-6 and Appendices A–B of the paper (v6.4) report v6; v2–v5 files are kept as history.
 
 | 파일 | 내용 | 출처·비고 |
 |---|---|---|
@@ -116,7 +116,7 @@ v5 이하 파일:
 - KIGAM 화면 캡처: 참고용, 원자료는 지오빅데이터 오픈플랫폼(https://data.kigam.re.kr).
 
 ## 변경 기록 / Changelog
-- 2026-12-09: 논문 v6.3(4.1.5절 NortH2 1단계 서술 정정, 표 4-6에 국가 보조금 1 상향·수전해 위치 추가 행 반영). paper/의 PDF를 v6.3으로 교체하고 소개 페이지·README·CITATION.cff의 판 표기 갱신. 추가 강건성 실행(robustness2_v6.R·txt) 추가.
+- 2026-12-09: 논문 v6.4(v6.3: 4.1.5절 NortH2 1단계 서술 정정, 표 4-6에 국가 보조금 1 상향·수전해 위치 추가 행 반영; v6.4: 표 4-4 절약해·중단해 행, 표 4-3 주, 3.2.1 이분 변수, 3.2.3 용도구역 적합성, 부록 A·B-1 파일명과 R·QCA 판, C-7 시나리오 수, D-4 이용률, G-3 메모 삭제). paper/의 PDF를 v6.4로 교체하고 소개 페이지·README·CITATION.cff의 판 표기 갱신. 추가 강건성 실행(robustness2_v6.R·txt) 추가.
 - 2026-12-07: 논문 v6.2 확정. 저장소 이름을 hydrogen으로 바꾸고 소개 페이지(docs/), 논문 PDF(paper/), CITATION.cff, LICENSE.md 추가. data/README의 01_cases 항목을 v6 기준으로 갱신.
 - 2026-12-02: fsQCA v6. OFFTAKE 보정 규칙을 컨소시엄 수요처까지 넓혀 5건 재코딩(9, 30, 32, 34, 43). 입력·스크립트·결과·강건성·코딩표 v6 추가.
 - 2026-12-02: 울산 풍력 시계열 지점을 허가 사업 해역(35.45N 130.1E)으로 옮기고 LCOH v5·입지별 비교 v6 결과 재계산(울산 혼합 0.5 −0.06~−0.08, 직결 0.5·0.7 +0.01~+0.04 USD/kg; 용량비 1.0·PPA·삼척 변화 없음). 보정 지수 울산 a=0.603→0.635.

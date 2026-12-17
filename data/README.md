@@ -15,7 +15,9 @@ Journal article PDFs are not included (copyright). The IEA database files are in
 
 ### data/01_cases — 유럽 사례 fsQCA / European cases, fsQCA
 
-현재 분석은 v6(2026-12-02)다. v6는 v5와 같은 40건·6개 조건(PORT, GRID, OFFTAKE, LOCAL, SMALL, SUPPORT)을 쓰되, OFFTAKE(전용 수요처) 보정 규칙을 "구속력 있는 계약 또는 컨소시엄 구성원이 최종 수요처 1 / 양해각서 0.33 / 없음 0"으로 넓혀 5건(9 Hyoffwind, 30 RWE–ArcelorMittal, 32·34 Gigastack 1·2, 43 NortH2)을 0.33→1로 재코딩했다. 논문 v6.4의 표 4-1~4-6과 부록 A·B는 v6 결과다. v2~v5 파일은 이력으로 남긴다. / Current analysis is v6 (same 40 cases and 6 conditions as v5; OFFTAKE recoded to 1 where a consortium member is the end user, 5 cases). Tables 4-1 to 4-6 and Appendices A–B of the paper (v6.4) report v6; v2–v5 files are kept as history.
+현재 분석은 v8(2026-12-17)이다. 분석 대상은 45건(종전 40건에서 육상 시험 터빈 설비 2건 제외, 구상·타당성 조사 단계 69건 가운데 중단이 확인된 7건 편입)이고, 조건은 PORT, GRID, OFFTAKE, INTEGRATION(물리적 통합, 종전 LOCAL 대체), SMALL, SUPPORT, 결과는 상업 규모 성립(실증 0.4)이다. 논문 v6.5의 표 3-4, 4-1~4-7과 부록 A·B는 v8 결과다. 파일: european_cases_coding_v7.xlsx(57건 코딩표), fsqca_input_v8.csv, fsqca_run_v8.R, result_v8.txt, screening_concept_feasibility_2026-12.csv(구상·타당성 69건 선별), screening_non_offshore_label_2026-12.csv, README_v8.md. 같은 파일과 설명이 https://imioim.github.io/h2study 에 있다. / Current analysis is v8 (45 cases; INTEGRATION replaces LOCAL; demonstration scored 0.4). Tables 3-4, 4-1 to 4-7 and Appendices A–B of the paper (v6.5) report v8.
+
+종전 분석은 v6(2026-12-02)다. v6는 v5와 같은 40건·6개 조건(PORT, GRID, OFFTAKE, LOCAL, SMALL, SUPPORT)을 쓰되, OFFTAKE(전용 수요처) 보정 규칙을 "구속력 있는 계약 또는 컨소시엄 구성원이 최종 수요처 1 / 양해각서 0.33 / 없음 0"으로 넓혀 5건(9 Hyoffwind, 30 RWE–ArcelorMittal, 32·34 Gigastack 1·2, 43 NortH2)을 0.33→1로 재코딩했다. 논문 v6.4까지의 표 4-1~4-6과 부록 A·B는 v6 결과다. v2~v5 파일은 이력으로 남긴다. / Current analysis is v6 (same 40 cases and 6 conditions as v5; OFFTAKE recoded to 1 where a consortium member is the end user, 5 cases). Tables 4-1 to 4-6 and Appendices A–B of the paper (v6.4) report v6; v2–v5 files are kept as history.
 
 | 파일 | 내용 | 출처·비고 |
 |---|---|---|
@@ -116,6 +118,7 @@ v5 이하 파일:
 - KIGAM 화면 캡처: 참고용, 원자료는 지오빅데이터 오픈플랫폼(https://data.kigam.re.kr).
 
 ## 변경 기록 / Changelog
+- 2026-12-17: 논문 v6.5. 유럽 사례 분석을 v8로 교체(45건, 물리적 통합 조건, 실증 0.4). 성립의 충분조건이 되는 조합은 도출되지 않았고 중단의 해는 GRID·~OFFTAKE + ~PORT·~OFFTAKE·~INTEGRATION·~SUPPORT(0.971/0.965/0.456). 초록, 1.4·2장의 건수와 조건 이름, 3.1.1·3.2.1절, 표 3-4·4-1~4-7, 4.1~4.2절, 4.4절 H1 판정, 6.4·6.5·7.1·7.2·7.4절, 부록 A·B를 고쳤다. data/01_cases에 v7 코딩표와 v8 입력·스크립트·결과, 선별표 2종 추가(v6 이하는 이력으로 보존). paper/의 PDF를 v6.5로 교체하고 소개 페이지·README·CITATION.cff 갱신.
 - 2026-12-09: 논문 v6.4(v6.3: 4.1.5절 NortH2 1단계 서술 정정, 표 4-6에 국가 보조금 1 상향·수전해 위치 추가 행 반영; v6.4: 표 4-4 절약해·중단해 행, 표 4-3 주, 3.2.1 이분 변수, 3.2.3 용도구역 적합성, 부록 A·B-1 파일명과 R·QCA 판, C-7 시나리오 수, D-4 이용률, G-3 메모 삭제). paper/의 PDF를 v6.4로 교체하고 소개 페이지·README·CITATION.cff의 판 표기 갱신. 추가 강건성 실행(robustness2_v6.R·txt) 추가.
 - 2026-12-07: 논문 v6.2 확정. 저장소 이름을 hydrogen으로 바꾸고 소개 페이지(docs/), 논문 PDF(paper/), CITATION.cff, LICENSE.md 추가. data/README의 01_cases 항목을 v6 기준으로 갱신.
 - 2026-12-02: fsQCA v6. OFFTAKE 보정 규칙을 컨소시엄 수요처까지 넓혀 5건 재코딩(9, 30, 32, 34, 43). 입력·스크립트·결과·강건성·코딩표 v6 추가.
